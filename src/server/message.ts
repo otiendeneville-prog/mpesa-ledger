@@ -22,3 +22,9 @@ let TRANSACTIONS:MpesaTx[]=[
   },
    
 ]
+// fetch transaction on the server above
+export const getLedgerData = createServerFn({method:'GET'}).handler(()=>{
+  const totalSpent = TRANSACTIONS
+  .filter((t) =>t.type ==='sent')
+  .reduce((sum,t) => sum + t.amountKes,0)
+})
