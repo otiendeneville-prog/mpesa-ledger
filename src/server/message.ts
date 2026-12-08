@@ -31,4 +31,6 @@ export const getLedgerData = createServerFn({method:'GET'}).handler(()=>{
   const totalRecieved = TRANSACTIONS
   .filter((t)=>t.type === 'received')
   .reduce((sum,t)=>sum + t.amountKes,0)
+
+  return{transaction:TRANSACTIONS,totalRecieved,totalSpent}
 })
