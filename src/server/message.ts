@@ -1,4 +1,4 @@
-import { createServerFn } from "@tanstack/react-start";
+import { createServerFn, useServerFn } from "@tanstack/react-start";
 
 export interface MpesaTx{
   id:string
@@ -34,3 +34,7 @@ export const getLedgerData = createServerFn({method:'GET'}).handler(()=>{
 
   return{transaction:TRANSACTIONS,totalRecieved,totalSpent}
 })
+
+
+
+export const importMpesaSms = createServerFn({method:'POST'})
