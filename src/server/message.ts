@@ -38,3 +38,8 @@ export const getLedgerData = createServerFn({method:'GET'}).handler(()=>{
 
 
 export const importMpesaSms = createServerFn({method:'POST'})
+ .validator((sms:string)=>{
+  const clean = sms.trim()
+  if(clean.length < 15 ) throw new Error("Paste a valid mpesa message")
+  return clean
+  })
