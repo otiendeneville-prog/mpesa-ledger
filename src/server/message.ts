@@ -48,4 +48,9 @@ export const importMpesaSms = createServerFn({method:'POST'})
     const code = sms.match(/^([A-Z0-9]{10})/i)?.[1]?.toUpperCase() ?? 'UNKNOWN'
     const amountMatch = sms.match(/Ksh([\d,]+)/i)
     const amountKes = amountMatch ? Number (amountMatch[1].replace(/,/g,'')):0
+
+
+    const isReceived = /received/i.test(sms)
+    const personMatch = sms.match(/(?:sent to|paid to|from)\s+([A-Z0-9\s]+?)(?:\s+on|\.)/i)
+    const person = personMatch ? personMatch[1].trim() : 'Merchant / Person'
   })
