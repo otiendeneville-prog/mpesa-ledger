@@ -53,4 +53,18 @@ export const importMpesaSms = createServerFn({method:'POST'})
     const isReceived = /received/i.test(sms)
     const personMatch = sms.match(/(?:sent to|paid to|from)\s+([A-Z0-9\s]+?)(?:\s+on|\.)/i)
     const person = personMatch ? personMatch[1].trim() : 'Merchant / Person'
+
+
+     const newTx: MpesaTx = {
+      id: crypto.randomUUID(),
+      code,
+      type: isReceived ? 'received' : 'sent',
+      amountKes,
+      person,
+      category: 'Uncategorized',
+      rawSms: sms,
+    }
+
+    TRANSACTIONS = [newTx, ...TRANSACTIONS]
+    return newTx
   })
