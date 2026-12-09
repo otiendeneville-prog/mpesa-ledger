@@ -43,3 +43,9 @@ export const importMpesaSms = createServerFn({method:'POST'})
   if(clean.length < 15 ) throw new Error("Paste a valid mpesa message")
   return clean
   })
+
+  .handler(async({data:sms}) =>{
+    const code = sms.match(/^([A-Z0-9]{10})/i)?.[1]?.toUpperCase() ?? 'UNKNOWN'
+    const amountMatch = sms.match(/Ksh([\d,]+)/i)
+    const amountKes = amountMatch ? Number (amountMatch[1].replace(/,/g,'')):0
+  })
