@@ -72,7 +72,7 @@ function LedgerDashboard() {
         </p>
       </header>
 
-      {/* Summary Cards */}
+      
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div className="p-5 rounded-xl bg-white/5 border border-white/10">
           <p className="text-xs uppercase tracking-wider text-slate-400">Total Received</p>
@@ -94,7 +94,7 @@ function LedgerDashboard() {
         </div>
       </div>
 
-      {/* Paste SMS Form */}
+   
       <form
         onSubmit={handleImport}
         className="p-5 rounded-xl bg-white/5 border border-white/10 space-y-4"
@@ -135,7 +135,7 @@ function LedgerDashboard() {
         </button>
       </form>
 
-      {/* Filter Pills + Ledger List */}
+     
       <div className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-lg font-semibold">
