@@ -68,3 +68,12 @@ export const importMpesaSms = createServerFn({method:'POST'})
     TRANSACTIONS = [newTx, ...TRANSACTIONS]
     return newTx
   })
+
+  export const updateCategory = createServerFn({ method: 'POST' })
+  .validator((input: { id: string; category: string }) => input)
+  .handler(async ({ data }) => {
+    TRANSACTIONS = TRANSACTIONS.map((tx) =>
+      tx.id === data.id ? { ...tx, category: data.category } : tx
+    )
+    return { ok: true }
+  })
